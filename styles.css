@@ -310,3 +310,27 @@ h1, h2, h3 { font-weight: 300; line-height: .98; letter-spacing: -.04em; text-wr
   .labs-m { animation: none; }
   .es-ph img, .pa-ph img, .bt, .bt .ar { transition: none; }
 }
+
+/* Modo oscuro: las superficies blancas pasan a azul noche y el azul de marca se aclara para texto y líneas; los bloques
+   rellenos de azul (franja de datos, doctor, lateral) conservan el azul original y los botones verdes su texto oscuro. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --navy: #8fc3ee; --ink: #e9f1fb; --tint: #0d2b55; --line: rgba(255, 255, 255, .22); --bg-d: #061a36; }
+  body, .top, .top-nav.open, .top-btn, .espec, .labs, .det, .ind, .dr-gal, .lb, .ct, .lg { background: var(--bg-d); }
+  .fila, .doc, .det-lado { background: #0a4496; }
+  .bt, .top-cta, .wa { color: #06224d; }
+  .bt:hover, .top-cta:hover, .wa:hover, .bt-o:hover, .top-btn[aria-expanded="true"], .dr-acc .bt-l:hover { background: #0a4496; border-color: #0a4496; color: #fff; }
+  .bt-o, .dr-acc .bt-l { color: #8fc3ee; border-color: #8fc3ee; }
+  .ar-svg .ghost { stroke: rgba(143, 195, 238, .22); }
+  .l-tronco { stroke: #8fc3ee; }
+  .hero, .hero-ph, .es-ph, .pa-ph, .doc-ph, .it-ph, .dr-foto, .dr-fotos figure { background: #0d2b55; }
+  .labs { background: #eef3fa; }
+  .labs-t { color: #06224d; }
+  .hero h1 { color: #fff; }
+}
+@media (prefers-color-scheme: dark) {
+  .bt.bt-l { background: transparent; color: #fff; border-color: #fff; }
+  .bt.bt-l:hover { background: #fff; color: #0a4496; }
+}
+@media (prefers-color-scheme: dark) {
+  .top-logo { box-sizing: border-box; height: 4rem; padding: .3rem .6rem; background: #fff; border-radius: .4rem; }
+}
